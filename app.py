@@ -50,7 +50,7 @@ st.set_page_config(page_title="Fire & Smoke Detection", page_icon="🔥", layout
 apply_theme()
 render_header()
 
-DEFAULT_WEIGHTS = "weights/best.pt"
+DEFAULT_WEIGHTS = "best.pt"
 ALERT_HOLD_SECONDS = 1.5   # webcam banner thori der tak rukta hai taake flicker na ho
 SOUND_COOLDOWN = 4.0       # do beeps ke beech kam az kam itne seconds
 
