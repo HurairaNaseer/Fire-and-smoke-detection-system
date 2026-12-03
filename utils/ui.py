@@ -7,17 +7,26 @@ import streamlit as st
 
 CSS = """
 <style>
-.block-container { padding-top: 2rem; max-width: 1200px; }
+/* Streamlit ki upar wali bar ko transparent karein aur title ke liye jagah banayein */
+header[data-testid="stHeader"] { background: transparent; }
+#MainMenu, footer { visibility: hidden; }
+.block-container { padding-top: 4.5rem; padding-bottom: 3rem; max-width: 1200px; }
+
+/* Title */
 .app-title {
-    font-size: 2.1rem; font-weight: 800; letter-spacing: .3px;
+    font-size: 2.3rem; font-weight: 800; letter-spacing: .3px;
+    line-height: 1.35; padding-bottom: .15rem; margin: 0;
     background: linear-gradient(90deg, #ff6a3d, #ffb347);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    margin-bottom: 0;
 }
-.app-subtitle { color: #9aa4b2; margin-top: .2rem; margin-bottom: 1.2rem; }
+.app-subtitle {
+    color: #9aa4b2; margin-top: .1rem; margin-bottom: 1.4rem;
+    padding-bottom: 1.1rem; border-bottom: 1px solid #262d38;
+}
 
+/* Alert banners */
 .alert {
-    border-radius: 12px; padding: 16px 20px; margin: 10px 0 16px 0;
+    border-radius: 12px; padding: 16px 20px; margin: 10px 0 18px 0;
     font-weight: 600; font-size: 1.05rem; display: flex; gap: 12px; align-items: center;
 }
 .alert-fire {
@@ -35,13 +44,21 @@ CSS = """
 }
 @keyframes pulse { 0%{opacity:1} 50%{opacity:.78} 100%{opacity:1} }
 
+/* Metric cards */
 .metric-card {
     background: #161b22; border: 1px solid #262d38; border-radius: 12px;
-    padding: 14px 18px; text-align: center;
+    padding: 14px 18px; text-align: center; margin-bottom: .5rem;
+    transition: border-color .2s, transform .2s;
 }
+.metric-card:hover { border-color: #ff6a3d; transform: translateY(-2px); }
 .metric-card .value { font-size: 1.8rem; font-weight: 700; color: #f0f3f6; }
 .metric-card .label { font-size: .8rem; color: #8b95a3; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Sidebar, uploader, images */
 section[data-testid="stSidebar"] { border-right: 1px solid #262d38; }
+[data-testid="stFileUploader"] section { border: 1px dashed #3a4350; border-radius: 12px; }
+[data-testid="stImage"] img { border-radius: 10px; border: 1px solid #262d38; }
+h2, h3 { margin-top: .6rem; }
 </style>
 """
 
